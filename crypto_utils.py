@@ -1,7 +1,10 @@
-# crypto_utils.py
+import os
 from cryptography.fernet import Fernet
-import base64
 
-def create_cipher(raw_key: bytes) -> Fernet:
-    key = base64.urlsafe_b64encode(raw_key[:32])
-    return Fernet(key)
+KEY = os.environ.get("FERNET_KEY")
+
+if KEY is None:
+    KEY = Fernet.generate_key()
+    print("Using temporary key")
+
+cipher = Fernet(KEY)
